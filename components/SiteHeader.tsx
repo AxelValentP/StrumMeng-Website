@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { DownloadButton } from "@/components/DownloadButton";
+import { MobileMenu } from "@/components/MobileMenu";
 import { site } from "@/lib/site";
 
 const nav = [
@@ -26,10 +27,10 @@ export function SiteHeader() {
             <span className="text-flame">Meng</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="ml-auto">
+        <nav aria-label="Main" className="ml-auto hidden sm:block">
           <ul className="flex items-center gap-1 text-sm">
             {nav.map((item) => (
-              <li key={item.href} className={item.href.startsWith("/#") ? "hidden sm:block" : ""}>
+              <li key={item.href}>
                 <Link
                   href={item.href}
                   className="rounded-full px-3 py-2 font-mono text-cream/75 transition-colors hover:bg-cream/10 hover:text-cream"
@@ -43,6 +44,9 @@ export function SiteHeader() {
         <div className="hidden lg:block">
           <DownloadButton className="bg-amber px-4 py-1.5 text-sm" short />
         </div>
+        <MobileMenu nav={nav}>
+          <DownloadButton className="w-full justify-center bg-amber" />
+        </MobileMenu>
       </div>
     </header>
   );
