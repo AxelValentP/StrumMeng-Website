@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* Colours sampled from the StrumMeng app artwork. */
+@theme {
+  --color-night: #24120a;
+  --color-wood: #3c180c;
+  --color-wood-light: #542418;
+  --color-ink: #2e1408;
+  --color-cream: #f6ecdb;
+  --color-paper: #fffaf1;
+  --color-sand: #c09c78;
+  --color-amber: #e89c3c;
+  --color-flame: #e46c3c;
+  --color-teal: #3f9a92;
+
+  --font-display: var(--font-bungee);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-dm-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-night);
+  color: var(--color-cream);
+}
+
+/* Wood-plank texture, like the garage wall in the app. */
+.planks {
+  background-color: var(--color-wood);
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 46px,
+    rgb(0 0 0 / 0.22) 46px 48px
+  );
+}
+
+@layer components {
+/* Chunky outlined card, like Meng's speech bubbles. */
+.bubble {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 3px solid var(--color-ink);
+  border-radius: 1.25rem;
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+/* Chunky button, like the in-app buttons. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 3px solid var(--color-ink);
+  border-radius: 0.9rem;
+  padding: 0.75rem 1.4rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-ink);
+  box-shadow: 0 5px 0 var(--color-ink);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+.btn:hover {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--color-ink);
+}
+.btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+}
+
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+/* Long-form text for Privacy and Support pages. */
+.prose-legal h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-ink);
+}
+.prose-legal p,
+.prose-legal li {
+  line-height: 1.7;
+  color: rgb(46 20 8 / 0.85);
+}
+.prose-legal p + p,
+.prose-legal ul + p {
+  margin-top: 0.75rem;
+}
+.prose-legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+}
+.prose-legal li + li {
+  margin-top: 0.35rem;
+}
+.prose-legal a {
+  color: #b4471c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn {
+    transition: none;
+  }
+}
+
+@keyframes hiw-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
