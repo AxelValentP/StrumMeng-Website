@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Check } from "lucide-react";
-import { DownloadButton } from "@/components/DownloadButton";
+import { AppStoreBadge } from "@/components/AppStoreBadge";
+import { AppStoreDownload } from "@/components/AppStoreDownload";
 import { DuoScene } from "@/components/DeviceFrame";
 import { HowItWorksSteps } from "@/components/HowItWorksSteps";
-import { TestFlightQr } from "@/components/TestFlightQr";
 import { mailto, site } from "@/lib/site";
 
 const setup = [
@@ -38,7 +38,7 @@ export default function Home() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-teal/40 bg-teal/15 px-3 py-1 font-mono text-xs text-[#7fd0c8]">
               <span className="size-1.5 rounded-full bg-[#7fd0c8]" />
-              For iPad + iPhone
+              Now on the App Store for iPad + iPhone
             </span>
             <h1 className="mt-6 font-display text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.2rem]">
               Find your rhythm
@@ -51,7 +51,7 @@ export default function Home() {
               rhythm.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <DownloadButton />
+              <AppStoreBadge />
               <Link
                 href="#how"
                 className="group inline-flex items-center gap-2 rounded-full px-2 py-2 font-mono text-sm text-cream/80 transition-colors hover:text-amber"
@@ -159,11 +159,7 @@ export default function Home() {
                 Get your purrfect rhythm with StrumMeng!
               </p>
               <div className="mt-8">
-                {site.appStoreUrl || !site.testFlightUrl ? (
-                  <DownloadButton className="bg-paper" />
-                ) : (
-                  <TestFlightQr url={site.testFlightUrl} />
-                )}
+                <AppStoreDownload />
               </div>
               <p className="mt-8 font-mono text-sm text-ink/75">
                 Questions?{" "}

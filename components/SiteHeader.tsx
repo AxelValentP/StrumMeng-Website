@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AppStoreBadge } from "@/components/AppStoreBadge";
 import { DownloadButton } from "@/components/DownloadButton";
 import { MobileMenu } from "@/components/MobileMenu";
 import { site } from "@/lib/site";
@@ -42,10 +43,10 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="hidden lg:block">
-          <DownloadButton className="bg-amber px-4 py-1.5 text-sm" short />
+          <DownloadButton className="bg-amber px-4 py-1.5 text-sm" />
         </div>
         <MobileMenu nav={nav}>
-          <DownloadButton className="w-full justify-center bg-amber" />
+          <AppStoreBadge />
         </MobileMenu>
       </div>
     </header>

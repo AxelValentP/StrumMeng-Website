@@ -6,10 +6,7 @@ export const site = {
     "StrumMeng is a friendly strumming practice companion for beginner guitarists. Practice strumming patterns on your iPad, strum with your iPhone as a swipe controller and get instant feedback on your timing.",
   email: "strummeng@gmail.com",
   developer: "StrumMeng",
-  /** Public TestFlight link. Used until `appStoreUrl` is set. */
-  testFlightUrl: "https://testflight.apple.com/join/VceGx1Mr" as string | null,
-  /** Set this to the App Store link once the app is live. */
-  appStoreUrl: null as string | null,
+  appStoreUrl: "https://apps.apple.com/id/app/strummeng/id6833286925",
   privacyLastUpdated: "November 26, 2026",
   year: 2026,
 };
